@@ -146,4 +146,44 @@ function onlineGame(g){document.getElementById('onlineGameStatus').innerText='St
 function recordOnlineWin(){wins++;pts+=10;updateStats();renderBoards();renderLegends();alert('Online Win Recorded! +10 Points. Wins = '+wins+'. You are placed by number of wins!')}
 if(me)startApp();
 </script></body></html>
-<!-- V37 FINAL COMPLETE - ALL 5 BATCHES - TEST NOW -->
+<!-- V37 FINAL COMPLETE - ALL 5 BATCHES - TEST NOW --><!-- BATCH 6 FULL - PASTE ONCE - NAIJA ROOM -->
+<div id="chatPage" class="page" style="display:none; padding:15px; padding-bottom:90px;">
+<h2 style="text-align:center; color:#FFD700;">🌍 NAIJA ROOM</h2>
+<p style="text-align:center; font-size:13px; color:#aaa;">Everybody wey enter app fit see txt & reply. No add friend needed.</p>
+<div style="background:#1a1a1a; border:1px solid #333; border-radius:12px; padding:10px; display:flex; align-items:center; justify-content:space-between; margin:10px 0;"><span style="font-size:14px;">👻 Chat as Anonymous</span><label style="display:flex; align-items:center; gap:8px;"><input type="checkbox" id="anonToggle" style="width:20px; height:20px; accent-color:#FFD700;"><span id="anonLabel" style="font-size:12px; color:#FFD700;">OFF</span></label></div>
+<div id="roomMessages" style="background:#0f0f0f; border:1px solid #222; border-radius:12px; height:340px; overflow-y:auto; padding:10px; display:flex; flex-direction:column; gap:8px;"></div>
+<div style="display:flex; gap:8px; margin-top:10px;"><input id="roomInput" placeholder="Type for NAIJA ROOM..." style="flex:1; padding:12px; border-radius:20px; border:1px solid #333; background:#1a1a1a; color:#fff; outline:none;"><button onclick="sendRoomMsg()" style="background:#FFD700; color:#000; border:none; padding:12px 18px; border-radius:20px; font-weight:800;">Send</button></div>
+<p style="text-align:center; font-size:11px; color:#777; margin-top:8px;">Anonymous ON = name go show as Anonymous 👻. OFF = your real name go show.</p>
+</div>
+<script>
+let roomMsgs = JSON.parse(localStorage.getItem('naija_room_v1') || '[]');
+if(roomMsgs.length===0){ roomMsgs = [{name:'NAIJA 2K27', text:'Welcome to NAIJA ROOM! 🌍 Everybody fit chat here. No add friend needed.', time:'Now', anon:false}]; localStorage.setItem('naija_room_v1', JSON.stringify(roomMsgs)); }
+function renderRoom(){ const box=document.getElementById('roomMessages'); if(!box) return; box.innerHTML=roomMsgs.map(m=>{ const myName=localStorage.getItem('naija_user')||localStorage.getItem('naija_name')||'Guest'; const isMe=m.name===myName; const showName=m.anon?'Anonymous 👻':m.name; return `<div style="align-self:${isMe&&!m.anon?'flex-end':'flex-start'}; max-width:85%; background:${isMe&&!m.anon?'#FFD700':'#222'}; color:${isMe&&!m.anon?'#000':'#fff'}; padding:8px 12px; border-radius:14px;"><div style="font-size:11px; font-weight:800; opacity:0.8;">${showName} • ${m.time}</div><div style="font-size:14px; margin-top:2px;">${m.text}</div></div>`; }).join(''); box.scrollTop=box.scrollHeight; }
+function sendRoomMsg(){ const inp=document.getElementById('roomInput'); const txt=inp.value.trim(); if(!txt) return; const anon=document.getElementById('anonToggle').checked; const myName=localStorage.getItem('naija_user')||localStorage.getItem('naija_name')||'Guest'; roomMsgs.push({name:myName, text:txt, time:new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}), anon:anon}); localStorage.setItem('naija_room_v1', JSON.stringify(roomMsgs)); inp.value=''; renderRoom(); }
+setInterval(()=>{ const t=document.getElementById('anonToggle'); if(t && !t.dataset.done){ t.dataset.done='1'; t.addEventListener('change', function(){ document.getElementById('anonLabel').textContent=this.checked?'ON - Anonymous 👻':'OFF'; }); } const inp=document.getElementById('roomInput'); if(inp && !inp.dataset.done){ inp.dataset.done='1'; inp.addEventListener('keypress', function(e){ if(e.key==='Enter') sendRoomMsg(); }); } renderRoom(); }, 1000);
+</script>
+<!-- END BATCH 6 --><!-- BATCH 7 - PASTE ONCE - BIG VIBES ICON + COLOUR CHANGER -->
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#000000">
+<style>
+:root{ --main:#FFD700; --main2:#FFC300; }
+button, .gold-btn, .send-btn{ background:var(--main) !important; }
+h1,h2,h3, .gold-text{ color:var(--main) !important; }
+a{ color:var(--main) !important; }
+</style>
+<div id="themeBox" style="position:fixed; top:10px; right:10px; z-index:9999; background:#111; border:1px solid #333; border-radius:20px; padding:6px 10px; display:flex; gap:6px; align-items:center;">
+<span style="font-size:12px; color:#fff;">🎨</span>
+<button onclick="setTheme('#FFD700')" title="Gold" style="width:22px; height:22px; border-radius:50%; background:#FFD700; border:2px solid #fff; cursor:pointer;"></button>
+<button onclick="setTheme('#0080FF')" title="Blue" style="width:22px; height:22px; border-radius:50%; background:#0080FF; border:2px solid #fff; cursor:pointer;"></button>
+<button onclick="setTheme('#FF2D95')" title="Pink" style="width:22px; height:22px; border-radius:50%; background:#FF2D95; border:2px solid #fff; cursor:pointer;"></button>
+<button onclick="setTheme('#00C853')" title="Green" style="width:22px; height:22px; border-radius:50%; background:#00C853; border:2px solid #fff; cursor:pointer;"></button>
+<button onclick="setTheme('#9D00FF')" title="Purple" style="width:22px; height:22px; border-radius:50%; background:#9D00FF; border:2px solid #fff; cursor:pointer;"></button>
+<button onclick="setTheme('#FF3B30')" title="Red" style="width:22px; height:22px; border-radius:50%; background:#FF3B30; border:2px solid #fff; cursor:pointer;"></button>
+<input type="color" id="customColor" onchange="setTheme(this.value)" title="Any Colour" style="width:24px; height:24px; border:none; border-radius:50%; cursor:pointer; background:none;">
+</div>
+<script>
+function setTheme(c){ document.documentElement.style.setProperty('--main', c); document.documentElement.style.setProperty('--main2', c); localStorage.setItem('naija_theme', c); const meta=document.querySelector('meta[name="theme-color"]'); if(meta) meta.content=c; }
+(function(){ const saved=localStorage.getItem('naija_theme'); if(saved) setTheme(saved); })();
+</script>
+<!-- END BATCH 7 -->
